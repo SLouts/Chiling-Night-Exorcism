@@ -365,9 +365,63 @@ const ALT={
   {spell:'破獄咒・道德',lines:['道可道，非常道',{t:'名可名，非常名',m:{blur:1}},{t:'無名天地之始',m:{memory:1}},
     {t:'有名萬物之母',m:{hush:{every:5,len:3.5}}},{t:'故常無欲，以觀其妙',m:{dash:{every:4.5},illusion:1}}]}]
 };
+const MORE={
+ wisp:[
+  {spell:'道德經',lines:['知人者智，自知者明']},
+  {spell:'道德經',lines:['千里之行，始於足下']},
+  {spell:'四弘誓願',lines:['眾生無邊誓願度，煩惱無盡誓願斷']},
+  {spell:'太上感應篇',lines:['禍福無門，惟人自召']}],
+ oni:[
+  {spell:'觀世音菩薩普門品偈',lines:['眾生被困厄，無量苦逼身','觀音妙智力，能救世間苦']},
+  {spell:'太上感應篇',lines:['禍福無門，惟人自召','善惡之報，如影隨形']},
+  {spell:'祝香神咒',lines:['道由心學，心假香傳','香爇玉爐，心存帝前']}],
+ water:[
+  {spell:'觀世音菩薩普門品偈',lines:['具足神通力，廣修智方便','十方諸國土，無剎不現身','種種諸惡趣，地獄鬼畜生']},
+  {spell:'四弘誓願',lines:['眾生無邊誓願度','煩惱無盡誓願斷','法門無量誓願學']}],
+ hang:[
+  {spell:'般若波羅蜜多心經',lines:['菩提薩埵，依般若波羅蜜多故','心無罣礙，無罣礙故','無有恐怖，遠離顛倒夢想']},
+  {spell:'太上老君說常清靜經',lines:['夫人神好清，而心擾之','人心好靜，而欲牽之','常能遣其欲，而心自靜']}],
+ paper:[
+  {spell:'道德經',lines:['合抱之木，生於毫末','九層之臺，起於累土','千里之行，始於足下']},
+  {spell:'太上老君說常清靜經',lines:['能遣之者，內觀其心','心無其心，外觀其形','形無其形，遠觀其物']}],
+ jiangshi:[
+  {spell:'般若波羅蜜多心經',lines:['無無明，亦無無明盡','乃至無老死，亦無老死盡']},
+  {spell:'般若波羅蜜多心經',lines:['三世諸佛，依般若波羅蜜多故','得阿耨多羅三藐三菩提']},
+  {spell:'四弘誓願',lines:['眾生無邊誓願度，煩惱無盡誓願斷','法門無量誓願學，佛道無上誓願成']}],
+ redjs:[
+  {spell:'祝香神咒',lines:['道由心學，心假香傳','香爇玉爐，心存帝前','真靈下盼，仙旆臨軒']},
+  {spell:'觀世音菩薩普門品偈',lines:['真觀清淨觀，廣大智慧觀','悲觀及慈觀，常願常瞻仰','無垢清淨光，慧日破諸闇']}],
+ mo:[
+  {spell:'正氣歌',lines:['是氣所磅礡，凜冽萬古存','當其貫日月，生死安足論']},
+  {spell:'正氣歌',lines:['地維賴以立，天柱賴以尊','三綱實係命，道義為之根']}],
+ yaksha:[
+  {spell:'金剛般若波羅蜜經',lines:['若菩薩有我相，人相','眾生相，壽者相，即非菩薩']},
+  {spell:'金剛般若波羅蜜經',lines:['過去心不可得','現在心不可得，未來心不可得']},
+  {spell:'般若波羅蜜多心經',lines:['故知般若波羅蜜多','是大神咒，是大明咒']}],
+ fox:[
+  {spell:'般若波羅蜜多心經',lines:['是大神咒，是大明咒','是無上咒，是無等等咒','能除一切苦，真實不虛']},
+  {spell:'淨天地神咒',lines:['八方威神，使我自然','靈寶符命，普告九天','按行五嶽，八海知聞']}],
+ king:[
+  {spell:'破獄咒・般若',lines:['觀自在菩薩，行深般若',{t:'波羅蜜多時，照見五蘊皆空',m:{blur:1}},{t:'度一切苦厄，舍利子',m:{memory:1}},
+    {t:'色不異空，空不異色',m:{hush:{every:5,len:3.5}}},{t:'色即是空，空即是色',m:{dash:{every:4.5},illusion:1}}]},
+  {spell:'破獄咒・清靜',lines:['大道無形，生育天地',{t:'大道無情，運行日月',m:{dark:1}},{t:'大道無名，長養萬物',m:{memory:1}},
+    {t:'吾不知其名，強名曰道',m:{illusion:1}},{t:'人能常清靜，天地悉皆歸',m:{dash:{every:4.5},blur:1}}]}]
+};
+for(const k in MORE)ALT[k]=(ALT[k]||[]).concat(MORE[k]);
 const nl=a=>a.map(l=>typeof l==='string'?{t:l}:l);
 for(const k in DEF){DEF[k].lines=nl(DEF[k].lines);DEF[k].alt=(ALT[k]||[]).map(v=>Object.assign({},v,{lines:nl(v.lines)}))}
 const SPELL_TOTAL=Object.keys(DEF).reduce((n,k)=>n+1+DEF[k].alt.length,0);
+/* 異變：每次出場有機率多帶一種機制，章節越後面越常見 */
+const MODS=[
+ {n:'怨嚎',m:{shake:1}},{n:'水浸',m:{blur:1}},{n:'燈滅',m:{dark:1}},{n:'障眼',m:{memory:1}},
+ {n:'幻術',m:{illusion:1}},{n:'衝撞',m:{dash:{every:7}}},{n:'屏息',m:{hush:{every:10,len:3}}}];
+function pickMod(base,ci,oi){
+  if(base.boss||oi===0)return null;
+  const p=[.08,.22,.32,.42,0][ci]*({easy:.6,normal:1,hard:1.3}[SAVE.diff]||1);
+  if(Math.random()>p)return null;
+  const bm=base.mech||{},pool=MODS.filter(x=>!Object.keys(x.m).some(k=>bm[k]));
+  return pool.length?pool[Math.random()*pool.length|0]:null;
+}
 function pickVariant(id){
   const d=DEF[id],pool=[{spell:d.spell,lines:d.lines,i:0}].concat(d.alt.map((v,i)=>Object.assign({i:i+1},v)));
   const seen=(SAVE.seen||{}),fresh=pool.filter(v=>!seen[id+':'+v.i]);
@@ -562,14 +616,14 @@ function setupLine(){
   paintMatched();
 }
 function spawn(oi){
-  const o=ORDER[oi],base=DEF[o.id],ch=CHAPTERS[o.ci],v=pickVariant(o.id),d=Object.assign({},base,{spell:v.spell,lines:v.lines,vi:v.i});
+  const o=ORDER[oi],base=DEF[o.id],ch=CHAPTERS[o.ci],v=pickVariant(o.id),mod=pickMod(base,o.ci,oi),d=Object.assign({},base,{spell:v.spell,lines:v.lines,vi:v.i,mech:Object.assign({},base.mech||{},mod?mod.m:{})});
   SAVE.seen=SAVE.seen||{};SAVE.seen[o.id+':'+v.i]=1;persist();renderRec();
   st.oi=oi;$('hush').classList.remove('show');fu.classList.remove('hushed','dark','tremble');st.darkT=0;
   st.ghost={id:o.id,d,lane:0,lx:0,lunge:0,dist:1,lineIdx:0,intro:2.8,dying:0,hit:0,seed:Math.random()*10,illu:new Set()};
   const k=ch.en.indexOf(o.id)+1;
   $('gname').innerHTML=`<small>${ch.name.replace('　','')}・${ch.title}　${k}/${ch.en.length}</small>${d.name}`;
   setupLine();unfurlFu();$('heard').textContent='';
-  banner(d.name+(d.boss?'・現身':' 現身'),d.desc,d.tip);
+  banner(d.name+(d.boss?'・現身':' 現身'),d.desc,d.tip+(mod?`　〔異變：${mod.n}〕`:''));
   bell(d.boss?196:330,.2,3);if(d.boss)gong(45,.5,2.5);
   if(wantMic)startRec();
 }
@@ -1393,7 +1447,7 @@ function frame(now){
 
 /* ================= 道士（玩家）與追逐 ================= */
 const LANE_W=.62;
-const LUNGE={wisp:{e:9},oni:{e:7,s:'sweep'},water:{e:7.5},hang:{e:8},paper:{e:7},jiangshi:{e:8},redjs:{e:6},mo:{e:7,s:'blink'},yaksha:{e:5.5,s:'sweep'},fox:{e:5.5,s:'blink'},king:{e:5,s:'sweep'}};
+const LUNGE={wisp:{e:9,p:['one']},oni:{e:7,p:['one','sweep','feint']},water:{e:7.5,p:['one','feint']},hang:{e:8,p:['one','chain']},paper:{e:7,p:['one','feint']},jiangshi:{e:8,p:['one','chain']},redjs:{e:6,p:['one','sweep','chain']},mo:{e:7,p:['blink','feint']},yaksha:{e:5.5,p:['sweep','chain','one']},fox:{e:5.5,p:['blink','feint','chain']},king:{e:5,p:['sweep','chain','feint','blink']}};
 function moveLane(d){
   if(!st.running||!st.pl)return;
   const n=clamp(st.pl.lane+d,-1,1);if(n===st.pl.lane)return;
@@ -1410,21 +1464,25 @@ function chase(g,dt){
     c.t-=dt;
     if(c.t<=0){
       const all=[-1,0,1];
-      if(L.s==='sweep'){const safe=all[Math.random()*3|0];c.lanes=all.filter(l=>l!==safe);g.lane=0}
-      else{const base=Math.random()<.7?st.pl.lane:all[Math.random()*3|0];c.lanes=[base];g.lane=base}
-      c.phase=1;c.ttMax=c.tt=dd.tele*(L.s==='sweep'?1.15:1);
+      const pp=L.p||['one'],pat=pp[Math.random()*pp.length|0],base=Math.random()<.7?st.pl.lane:all[Math.random()*3|0];
+      c.pat=pat;c.fed=0;c.seq=null;
+      if(pat==='sweep'){const safe=all[Math.random()*3|0];c.lanes=all.filter(l=>l!==safe);g.lane=0}
+      else{c.lanes=[base];g.lane=base;if(pat==='chain'){const rest=all.filter(l=>l!==base);c.seq=[rest[Math.random()*2|0]]}}
+      c.phase=1;c.ttMax=c.tt=dd.tele*(pat==='sweep'?1.15:pat==='chain'?.9:1);
       if(AC&&st.sound)osc('sawtooth',150,80,.05,.6);
       if(!SAVE.tut){SAVE.tut=1;persist();banner('閃避','紅光落下前，點左右兩側（或←→、滑動）換道','紅光所在處會被撲中',3600)}
     }
   }else if(c.phase===1){
-    c.tt-=dt;if(c.tt<=0)strike(g,c);
+    c.tt-=dt;
+    if(c.pat==='feint'&&!c.fed&&c.tt<c.ttMax*.5){c.fed=1;const o=[-1,0,1].filter(l=>l!==c.lanes[0]);c.lanes=[o[Math.random()*2|0]];g.lane=c.lanes[0];if(AC&&st.sound)osc('square',500,260,.04,.2)}
+    if(c.tt<=0)strike(g,c);
   }else{
     c.rec-=dt;if(c.rec<=0){c.phase=0;c.t=L.e*dd.ls*(.8+Math.random()*.4)}
   }
 }
 function strike(g,c){
   c.phase=2;c.rec=.5;g.lunge=1;
-  if(g.id==='fox'||g.id==='mo'){g.lx=g.lane;g.blink=.5}
+  if(c.pat==='blink'){g.lx=g.lane;g.blink=.5}
   if(c.lanes.includes(st.pl.lane)){
     st.pl.hurt=.8;st.combo=0;updCombo();g.dist=Math.max(0,g.dist-.16);
     st.shake=.6;st.flash=.6;st.flashCol='200,20,20';gong(50,.5,1.2);growl();
@@ -1434,6 +1492,7 @@ function strike(g,c){
     st.dodge++;st.score+=40;updScore();floatRate('閃避','+40');
     g.dist=Math.min(1,g.dist+.04);if(AC&&st.sound)osc('sine',900,300,.05,.25);
   }
+  if(c.seq&&c.seq.length&&g.dist>0){const nx=c.seq.shift();c.lanes=[nx];g.lane=nx;c.phase=1;c.ttMax=c.tt=.6;c.rec=0;if(AC&&st.sound)osc('sawtooth',200,110,.05,.3)}
 }
 function drawChase(t){
   if(!st.running||!st.pl)return;
@@ -1515,7 +1574,7 @@ function initFonts(){
 }
 
 /* ================= 難度與存檔 ================= */
-const DIFFS={easy:{n:'入門',r:.65,w:1.7},normal:{n:'普通',r:.8,w:1.4},hard:{n:'困難',r:.9,w:1.25}};
+const DIFFS={easy:{n:'入門',r:.65,w:1.7,ls:1.35,tele:1.5},normal:{n:'普通',r:.8,w:1.4,ls:1,tele:1.15},hard:{n:'困難',r:.9,w:1.25,ls:.8,tele:.95}};
 const RANKS=['學徒','道士','法師','天師'];
 const SAVE_KEY='chiling-night-save-v1';
 let SAVE={diff:'normal',plays:0,rec:{}};
